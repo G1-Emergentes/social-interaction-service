@@ -26,6 +26,8 @@ Pruebas: `npm test` (no necesitan base de datos).
 
 Base de datos: aplicar `supabase/migrations/` (ya aplicada en `mirage-social-store`).
 
+Swagger: <http://localhost:8083/docs> (contrato en `docs/openapi.json`).
+
 ## Rutas (`/api/v1/social`, todas con `Authorization: Bearer <token de IAM>`)
 
 | Método y ruta | Qué hace |

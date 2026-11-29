@@ -8,6 +8,7 @@ import { ProfileCommandService } from './profile/application/ProfileCommandServi
 import { ProfileQueryService } from './profile/application/ProfileQueryService.js';
 import { SupabaseProfileRepository } from './profile/infrastructure/SupabaseProfileRepository.js';
 import { profileController } from './profile/interfaces/ProfileController.js';
+import { apiDocumentation } from './shared/interfaces/apiDocumentation.js';
 import { authenticate, errorHandler, unknownRoute } from './shared/interfaces/httpSupport.js';
 
 /** db: Supabase client (tables and bucket); iam: identity provider; closet: outfit source. */
@@ -31,6 +32,7 @@ export function createApp({ db, iam, closet }) {
   const app = express();
   app.disable('x-powered-by');
   app.get('/health', (_req, res) => res.type('text').send('ok'));
+  apiDocumentation(app);
   app.use('/api/v1/social', api);
   app.use(unknownRoute);
   app.use(errorHandler);
