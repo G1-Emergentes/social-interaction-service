@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { createApp, defaultUsername, imageType } from '../src/app.js';
+import { createApp } from '../app.js';
 
 const ME = '11111111-1111-1111-1111-111111111111';
 const OTHER = '22222222-2222-2222-2222-222222222222';
@@ -56,13 +56,6 @@ const send = (method, path, body, auth = 'Bearer t') =>
     headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: auth } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-
-test('helpers', () => {
-  assert.equal(imageType(JPEG), 'image/jpeg');
-  assert.equal(imageType(Buffer.from('<svg/>')), null);
-  assert.equal(defaultUsername('José Pérez', ME), 'joseperez_111111');
-  assert.equal(defaultUsername('', ME), 'user_111111');
-});
 
 test('without a token nothing is served', async () => {
   const response = await send('GET', '/posts', undefined, null);

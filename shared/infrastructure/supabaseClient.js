@@ -1,8 +1,10 @@
-import { ApiError, call, unavailable } from './errors.js';
+import { ApiError, unavailable } from '../application/errors.js';
+import { call } from './httpCall.js';
 
 const BUCKET = 'social-images';
 
-export function supabase(url, secretKey) {
+/** REST access to the Social Supabase project: tables, functions and the private bucket. */
+export function supabaseClient(url, secretKey) {
   const base = url.replace(/\/$/, '');
 
   async function request(path, { method = 'GET', body, headers = {} } = {}) {

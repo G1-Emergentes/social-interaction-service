@@ -5,7 +5,7 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "start": "node --env-file=.env src/server.js",
+    "start": "node --env-file=.env social-interaction-service.js",
     "test": "node --test"
   },
   "dependencies": {

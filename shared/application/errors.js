@@ -8,13 +8,7 @@ export class ApiError extends Error {
 }
 
 export const invalid = (message) => new ApiError(400, 'INVALID_ARGUMENT', message);
+export const unauthenticated = () =>
+  new ApiError(401, 'UNAUTHENTICATED', 'Token ausente, inválido o sesión rechazada.');
 export const notFound = (message) => new ApiError(404, 'NOT_FOUND', message);
 export const unavailable = (message) => new ApiError(503, 'SERVICE_UNAVAILABLE', message);
-
-export async function call(url, options = {}) {
-  try {
-    return await fetch(url, { signal: AbortSignal.timeout(20_000), ...options });
-  } catch {
-    throw unavailable('Dependencia temporalmente no disponible.');
-  }
-}

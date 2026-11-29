@@ -2,6 +2,19 @@
 
 Node.js + Express, puerto **8083**. Perfiles, publicaciones, seguir, likes, comentarios y guardados.
 
+## Estructura (DDD, como los demás servicios)
+
+```
+profile/   perfiles y seguir
+post/      publicaciones, likes, guardados y comentarios
+  domain/          reglas (model) y puertos (repositories)
+  application/     casos de uso: comandos y consultas
+  infrastructure/  Supabase y Digital Closet
+  interfaces/      rutas HTTP
+shared/    errores, validación, cliente Supabase, IAM y soporte HTTP
+app.js     composición   social-interaction-service.js  arranque
+```
+
 ## Arrancar
 
 1. Copiar `.env.example` a `.env` y pegar la clave secreta del proyecto Supabase `mirage-social-store`
