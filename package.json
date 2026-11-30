@@ -3,12 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node --env-file=.env social-interaction-service.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:bdd": "cucumber-js --import \"features/**/*.js\""
   },
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0"
   }
 }
